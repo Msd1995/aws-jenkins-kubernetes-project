@@ -14,9 +14,15 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t aws-k8s-demo:latest .'
+            }
+        }
+
         stage('Build Success') {
             steps {
-                echo 'Maven Build Completed Successfully!'
+                echo 'Maven and Docker Build Completed Successfully!'
             }
         }
     }
