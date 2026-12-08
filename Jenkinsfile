@@ -2,21 +2,21 @@ pipeline {
     agent any
 
     stages {
-        stage('Welcome') {
-            steps {
-                echo 'Welcome to AWS Jenkins Kubernetes Project!'
-            }
-        }
-
         stage('Git Checkout') {
             steps {
-                echo 'GitHub repository connected successfully!'
+                echo 'Source code checked out from GitHub'
             }
         }
 
-        stage('Build') {
+        stage('Maven Build') {
             steps {
-                echo 'Build stage is running!'
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Build Success') {
+            steps {
+                echo 'Maven Build Completed Successfully!'
             }
         }
     }
